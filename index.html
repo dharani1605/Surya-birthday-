@@ -9,8 +9,75 @@
 </head>
 <body>
 
-  <!-- OPENING SCREEN -->
-  <section id="opening-screen" class="screen active">
+  <!-- BACKGROUND AUDIO + MUTE TOGGLE -->
+  <audio id="bgm" src="birthday.mp3" loop preload="auto"></audio>
+  <button type="button" id="music-toggle" class="music-btn" aria-label="Toggle background music">🔇</button>
+
+  <!-- PASSCODE LOCK SCREEN -->
+  <section id="lock-screen" class="screen lock-theme active" aria-label="Passcode lock screen">
+    <div class="lock-card">
+      <button type="button" class="lock-avatar" id="lock-avatar" aria-label="Show passcode hint">
+        <span class="lock-avatar-emoji">💖</span>
+      </button>
+      <p class="lock-status">LOCKED</p>
+      <p class="lock-hint">Hint - the year of your ever fav girl</p>
+      <p class="lock-peek" id="lock-peek" aria-live="polite"></p>
+
+      <div class="pin-dots" id="pin-dots" aria-hidden="true">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Passcode keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-action" data-key="clear" aria-label="Clear">C</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-action" data-key="back" aria-label="Backspace">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL DAY SPLASH + AGE COUNTER -->
+  <section id="special-day-screen" class="screen lock-theme hidden" aria-label="Special day intro">
+    <div class="lock-card special-card">
+      <div class="special-badge">🐼</div>
+      <h2 class="special-title">It's Your Special Day 🎂</h2>
+      <p class="special-subtitle">I made something special for you...</p>
+
+      <div class="age-box" id="age-box">
+        <p class="age-caption">You have completed</p>
+        <div class="age-grid">
+          <div class="age-unit">
+            <span class="age-num" id="age-years">26</span>
+            <span class="age-label">YEARS</span>
+          </div>
+          <div class="age-unit">
+            <span class="age-num" id="age-months">11</span>
+            <span class="age-label">MONTHS</span>
+          </div>
+          <div class="age-unit">
+            <span class="age-num" id="age-days">29</span>
+            <span class="age-label">DAYS</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="special-btn" id="start-mail-btn">START 💌</button>
+    </div>
+  </section>
+
+  <!-- OPENING ENVELOPE SCREEN -->
+  <section id="opening-screen" class="screen hidden">
     <div class="mail-wrapper" id="open-btn" role="button" tabindex="0" aria-label="Open birthday mail">
       <h1 class="mail-title">You've got a mail!</h1>
 
@@ -32,54 +99,16 @@
     </div>
   </section>
 
-  <!-- MAIN BIRTHDAY EXPERIENCE (3 PAGES) -->
+  <!-- MAIN BIRTHDAY EXPERIENCE -->
   <main id="birthday-screen" class="screen hidden">
     <div class="card">
       <div class="page-dots" aria-label="Page indicator">
         <span class="dot active" data-go="0"></span>
         <span class="dot" data-go="1"></span>
-        <span class="dot" data-go="2"></span>
       </div>
 
-      <!-- PAGE 1: LETTER + PHOTO CAROUSEL -->
+      <!-- PAGE 1: CAKE & CANDLES -->
       <div class="page active" data-page="0">
-        <h2>Happy Birthday, Surya! ❤️</h2>
-        <p class="letter">
-          I hope this year brings you everything your heart has been wishing for. Keep smiling, keep growing, and never lose the beautiful person you are. May life always give you reasons to be happy. Stay blessed, stay special! ❤️
-        </p>
-
-        <div class="carousel" aria-label="Memory carousel">
-          <button type="button" class="car-btn prev" id="prev-slide" aria-label="Previous slide">‹</button>
-          <div class="carousel-track" id="carousel-track">
-            <div class="slide">
-              <div class="film-frame">
-                <span class="slide-badge">01</span>
-                <p class="slide-caption">Main character energy all year ✨</p>
-              </div>
-            </div>
-            <div class="slide">
-              <div class="film-frame">
-                <span class="slide-badge">02</span>
-                <p class="slide-caption">Endless laughs &amp; questionable plans 😄</p>
-              </div>
-            </div>
-            <div class="slide">
-              <div class="film-frame">
-                <span class="slide-badge">03</span>
-                <p class="slide-caption">Here’s to your best chapter yet 🎂</p>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="car-btn next" id="next-slide" aria-label="Next slide">›</button>
-        </div>
-
-        <div class="nav-row">
-          <button type="button" class="btn primary" data-next="1">Make a wish →</button>
-        </div>
-      </div>
-
-      <!-- PAGE 2: CAKE & CANDLES -->
-      <div class="page" data-page="1">
         <h2>Make a Wish, Surya 🕯️</h2>
         <p class="subtext" id="candle-status">Tap each flame to blow out the candles (3 left)</p>
 
@@ -94,35 +123,71 @@
         </div>
 
         <div class="nav-row">
-          <button type="button" class="btn ghost" data-next="0">← Letter</button>
-          <button type="button" class="btn primary" data-next="2">Pick your gift →</button>
+          <button type="button" class="btn primary" data-next="1">Pick your gift →</button>
         </div>
       </div>
 
-      <!-- PAGE 3: CHOOSE YOUR GIFT -->
-      <div class="page" data-page="2">
+      <!-- PAGE 2: 3 GIFT PICKER + GIFT VIEWS -->
+      <div class="page" data-page="1">
         <h2>Yay! Choose Your Gift 🎁</h2>
         <p class="subtext">Tap one to unwrap your surprise</p>
 
         <div class="gifts">
-          <button type="button" class="gift-card" data-gift="Treat Voucher: Coffee, snacks, or dessert — officially on me! ☕">
+          <button type="button" class="gift-card" data-gift-view="letter">
             <span class="gift-icon">💌</span>
-            <span>Gift 1</span>
+            <span>Letter Gift</span>
           </button>
-          <button type="button" class="gift-card" data-gift="Memory Reel: Add your favorite photos together in the repo anytime 📸">
+          <button type="button" class="gift-card" data-gift-view="carousel">
+            <span class="gift-icon">🎞️</span>
+            <span>3D Carousel</span>
+          </button>
+          <button type="button" class="gift-card" data-gift-view="bouquet">
             <span class="gift-icon">💐</span>
-            <span>Gift 2</span>
-          </button>
-          <button type="button" class="gift-card" data-gift="VIP Pass: Zero-judgment advice &amp; loud cheering all year 🎉">
-            <span class="gift-icon">🎁</span>
-            <span>Gift 3</span>
+            <span>Flower Bouquet</span>
           </button>
         </div>
 
-        <div class="gift-reveal" id="gift-reveal">Tap a gift above to see what you unlocked.</div>
+        <!-- GIFT VIEW A: TYPEWRITING LETTER -->
+        <div class="gift-panel" id="gift-panel-letter" hidden>
+          <div class="typewriter-box">
+            <p id="typewriter-text" class="typewriter-text"></p>
+          </div>
+        </div>
+
+        <!-- GIFT VIEW B: 3D 5-PHOTO CAROUSEL -->
+        <div class="gift-panel" id="gift-panel-carousel" hidden>
+          <div class="carousel-3d-wrap" id="carousel-3d-wrap" aria-label="Special memories 3D carousel">
+            <p class="memories-heading">Special Memories</p>
+            <div class="carousel-3d-stage">
+              <div class="carousel-3d" id="carousel-3d">
+                <div class="card-3d"><img src="photo1.jpg" alt="Memory 1" /></div>
+                <div class="card-3d"><img src="photo2.jpg" alt="Memory 2" /></div>
+                <div class="card-3d"><img src="photo3.jpg" alt="Memory 3" /></div>
+                <div class="card-3d"><img src="photo4.jpg" alt="Memory 4" /></div>
+                <div class="card-3d"><img src="photo5.jpg" alt="Memory 5" /></div>
+              </div>
+            </div>
+            <div class="carousel-3d-controls">
+              <button type="button" class="car-btn-3d" id="prev-3d" aria-label="Previous photo">‹</button>
+              <span class="carousel-3d-hint">Auto-rotates every 2s</span>
+              <button type="button" class="car-btn-3d" id="next-3d" aria-label="Next photo">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GIFT VIEW C: FLOWER BOUQUET + SURYA PHOTO -->
+        <div class="gift-panel" id="gift-panel-bouquet" hidden>
+          <div class="bouquet-box">
+            <div class="bouquet-flowers" aria-hidden="true">🌷💐🌹</div>
+            <h3 class="bouquet-title">Happiest Birthday Surya ❤️✨</h3>
+            <div class="bouquet-photo-frame">
+              <img src="surya.jpg" alt="Surya" />
+            </div>
+          </div>
+        </div>
 
         <div class="nav-row">
-          <button type="button" class="btn ghost" data-next="1">← Cake</button>
+          <button type="button" class="btn ghost" data-next="0">← Cake</button>
           <button type="button" class="btn soft" id="replay-btn">Replay mail</button>
         </div>
       </div>
