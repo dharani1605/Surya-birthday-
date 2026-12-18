@@ -7,10 +7,50 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <audio id="bgm" loop preload="auto"></audio>
+  <audio id="bgm" src="./Happy-Days(chosic.com).mp3" loop preload="auto"></audio>
   <button type="button" id="music-toggle" class="music-toggle" aria-label="Toggle music">♪</button>
 
-  <main class="app">
+  <!-- 4-DIGIT PASSCODE LOCK SCREEN -->
+  <section id="lock-screen" class="lock-screen active" aria-label="Passcode lock screen">
+    <div class="lock-card">
+      <h2>Enter Passcode</h2>
+      <p class="subtext">4-digit code to unlock Surya's birthday surprise</p>
+      <div class="pin-dots" aria-hidden="true">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <p id="pin-error" class="pin-error" role="alert"></p>
+      <div class="keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-ghost" data-action="clear">C</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-ghost" data-action="back">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN MAIL SCREEN -->
+  <section id="mail-screen" class="mail-screen hidden" aria-label="Birthday mail">
+    <div class="mail-card">
+      <div class="mail-icon" aria-hidden="true">💌</div>
+      <h2>You Have Birthday Mail</h2>
+      <p class="subtext">Tap below to open your letter and head to your gifts.</p>
+      <button type="button" id="open-mail-btn" class="btn primary">Open Mail</button>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main id="main-app" class="app hidden">
     <!-- PAGE 0: CAKE & CANDLES -->
     <section class="page" data-page="0">
       <h2>Make a Wish, Surya</h2>
@@ -27,7 +67,7 @@
       </div>
 
       <div class="nav-row">
-        <button type="button" id="open-mail-btn" class="btn primary" data-next="1">Pick your gift →</button>
+        <button type="button" class="btn primary" data-next="1">Pick your gift →</button>
       </div>
     </section>
 
@@ -62,8 +102,25 @@
         </div>
       </div>
 
-      <!-- GIFT VIEW B: EMPTY 3D CAROUSEL PANEL -->
-      <div class="gift-panel hidden" id="gift-panel-carousel"></div>
+      <!-- GIFT VIEW B: 3D CAROUSEL -->
+      <div class="gift-panel hidden" id="gift-panel-carousel">
+        <div class="carousel-3d-wrap" id="carousel-3d-wrap" aria-label="Special memories 3D carousel">
+          <p class="memories-heading">photo gallery</p>
+          <div class="carousel-3d-stage">
+            <div class="carousel-3d" id="carousel-3d">
+              <div class="card-3d"><img src="./Screenshot_2026_1218_231920.jpg" alt="Memory 1" /></div>
+              <div class="card-3d"><img src="./Screenshot_2026_1218_230905.jpg" alt="Memory 2" /></div>
+              <div class="card-3d"><img src="./Screenshot_2026_1218_230834.jpg" alt="Memory 3" /></div>
+              <div class="card-3d"><img src="./Screenshot_2026_1218_230826.jpg" alt="Memory 4" /></div>
+              <div class="card-3d"><img src="./Screenshot_2026_1218_230818.jpg" alt="Memory 5" /></div>
+            </div>
+          </div>
+          <div class="carousel-3d-controls">
+            <button type="button" class="car-btn-3d" id="prev-3d" aria-label="Previous photo">‹</button>
+            <button type="button" class="car-btn-3d" id="next-3d" aria-label="Next photo">›</button>
+          </div>
+        </div>
+      </div>
 
       <!-- GIFT VIEW C: FLOWER BOUQUET -->
       <div class="gift-panel hidden" id="gift-panel-bouquet">
@@ -71,12 +128,7 @@
           <div class="bouquet-flowers" aria-hidden="true">🌷💐🌹</div>
           <h3 class="bouquet-title">Happiest Birthday Surya ❤️✨</h3>
           <div class="bouquet-photo-frame" id="bouquet-photo-frame">
-            <img
-              id="bouquet-photo"
-              src="./Screenshot_2026_1218_232221.jpg"
-              alt="Surya"
-              onerror="this.closest('#bouquet-photo-frame').style.display='none';"
-            />
+            <img id="bouquet-photo" src="./Screenshot_2026_1218_232221.jpg" alt="Surya" />
           </div>
         </div>
       </div>
