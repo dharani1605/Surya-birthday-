@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday, Surya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -11,9 +14,9 @@
   <button type="button" id="music-toggle" class="music-toggle" aria-label="Toggle music">♪</button>
 
   <!-- 4-DIGIT PASSCODE LOCK SCREEN -->
-  <section id="lock-screen" class="lock-screen active" aria-label="Passcode lock screen">
+  <section id="lock-screen" class="lock-screen" aria-label="Passcode lock screen">
     <div class="lock-card">
-      <h2>Enter Passcode</h2>
+      <h2 class="script-title">Enter Passcode</h2>
       <p class="subtext">4-digit code to unlock Surya's birthday surprise</p>
       <div class="pin-dots" aria-hidden="true">
         <span class="pin-dot"></span>
@@ -43,17 +46,24 @@
   <section id="mail-screen" class="mail-screen hidden" aria-label="Birthday mail">
     <div class="mail-card">
       <div class="mail-icon" aria-hidden="true">💌</div>
-      <h2>You Have Birthday Mail</h2>
-      <p class="subtext">Tap below to open your letter and head to your gifts.</p>
+      <h2 class="script-title">You've got a mail!</h2>
+      <p class="subtext">Tap below to open your letter, age counter, and gifts.</p>
       <button type="button" id="open-mail-btn" class="btn primary">Open Mail</button>
     </div>
   </section>
 
   <!-- MAIN APP -->
   <main id="main-app" class="app hidden">
-    <!-- PAGE 0: CAKE & CANDLES -->
+    <!-- PAGE 0: COUNTER + CAKE & CANDLES -->
     <section class="page" data-page="0">
-      <h2>Make a Wish, Surya</h2>
+      <p class="counter-eyebrow">You have completed</p>
+      <div class="age-counter" aria-label="Age counter">
+        <div class="age-box"><span id="age-years">27</span><small>YEARS</small></div>
+        <div class="age-box"><span id="age-months">0</span><small>MONTHS</small></div>
+        <div class="age-box"><span id="age-days">0</span><small>DAYS</small></div>
+      </div>
+
+      <h2 class="script-title">Make a Wish, Surya</h2>
       <p id="candle-status" class="subtext">Tap each flame to blow out the candles (3 left)</p>
 
       <div class="cake-stage">
@@ -77,7 +87,7 @@
         Opened your mail — now unwrap your gifts below ✨
       </p>
 
-      <h2>Yay! Choose Your Gift 🎁</h2>
+      <h2 class="script-title">Yay! Choose Your Gift 🎁</h2>
       <p class="subtext">Tap one to unwrap your surprise</p>
 
       <div class="gifts">
@@ -102,10 +112,10 @@
         </div>
       </div>
 
-      <!-- GIFT VIEW B: 3D CAROUSEL -->
+      <!-- GIFT VIEW B: AUTO-SCROLLING 3D CAROUSEL -->
       <div class="gift-panel hidden" id="gift-panel-carousel">
         <div class="carousel-3d-wrap" id="carousel-3d-wrap" aria-label="Special memories 3D carousel">
-          <p class="memories-heading">photo gallery</p>
+          <p class="memories-heading script-title">photo gallery</p>
           <div class="carousel-3d-stage">
             <div class="carousel-3d" id="carousel-3d">
               <div class="card-3d"><img src="./Screenshot_2026_1218_231920.jpg" alt="Memory 1" /></div>
@@ -126,10 +136,13 @@
       <div class="gift-panel hidden" id="gift-panel-bouquet">
         <div class="bouquet-box">
           <div class="bouquet-flowers" aria-hidden="true">🌷💐🌹</div>
-          <h3 class="bouquet-title">Happiest Birthday Surya ❤️✨</h3>
+          <h3 class="bouquet-title script-title">Happiest Birthday Surya ❤️✨</h3>
           <div class="bouquet-photo-frame" id="bouquet-photo-frame">
             <img id="bouquet-photo" src="./Screenshot_2026_1218_232221.jpg" alt="Surya" />
           </div>
+          <p id="bouquet-fallback" class="bouquet-fallback hidden">
+            Photo file <code>Screenshot_2026_1218_232221.jpg</code> wasn't found at the site root yet — re-upload it to <code>main</code> so Surya's picture appears here.
+          </p>
         </div>
       </div>
 
