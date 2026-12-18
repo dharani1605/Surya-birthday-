@@ -368,4 +368,3 @@ replayBtn?.addEventListener('click', () => {
     lockScreen?.classList.add('active');
   }, 350);
 });
-                            
