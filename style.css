@@ -13,15 +13,84 @@ body {
   padding: 20px;
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* Lock & Mail Screens */
+.lock-screen,
+.mail-screen {
+  width: 100%;
+  max-width: 380px;
+}
+
+.lock-card,
+.mail-card,
 .app {
   width: 100%;
-  max-width: 420px;
   background: #ffffff;
   border-radius: 28px;
   padding: 28px 22px;
   box-shadow: 0 18px 45px rgba(24, 39, 75, 0.16);
+  text-align: center;
 }
 
+.app {
+  max-width: 420px;
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #d94b3d;
+  background: transparent;
+}
+
+.pin-dot.filled {
+  background: #d94b3d;
+}
+
+.pin-error {
+  min-height: 20px;
+  margin: 4px 0 12px;
+  color: #c62828;
+  font-size: 0.9rem;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.key-btn {
+  height: 52px;
+  border: none;
+  border-radius: 16px;
+  background: #f2f4fb;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.key-ghost {
+  background: #e6ebf7;
+}
+
+.mail-icon {
+  font-size: 3rem;
+  margin-bottom: 6px;
+}
+
+/* Pages */
 .page {
   display: none;
   text-align: center;
@@ -177,11 +246,7 @@ h2 {
   border-radius: 20px;
   padding: 18px;
   margin-bottom: 18px;
-  min-height: 120px;
-}
-
-.hidden {
-  display: none !important;
+  min-height: 140px;
 }
 
 .typewriter-text {
@@ -192,12 +257,70 @@ h2 {
   line-height: 1.55;
 }
 
+/* 3D Carousel */
+.memories-heading {
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: #5b3a3a;
+}
+
+.carousel-3d-stage {
+  perspective: 900px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.carousel-3d {
+  position: relative;
+  width: 170px;
+  height: 190px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s ease;
+}
+
+.card-3d {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  backface-visibility: hidden;
+}
+
+.card-3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-3d-controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.car-btn-3d {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #e35d4b;
+  color: #ffffff;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Bouquet */
 .bouquet-photo-frame {
   margin-top: 12px;
   border-radius: 18px;
   overflow: hidden;
   background: #ffffff;
-  transition: opacity 0.4s ease;
 }
 
 .bouquet-photo-frame img {
@@ -243,4 +366,8 @@ h2 {
   background: #eef2fc;
   font-size: 1.2rem;
   cursor: pointer;
+}
+
+.music-toggle.muted {
+  opacity: 0.55;
 }
