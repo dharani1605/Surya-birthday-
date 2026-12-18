@@ -21,7 +21,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 20px;
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
@@ -117,16 +117,16 @@ body {
   animation: float 3s ease-in-out infinite;
 }
 
-.h1 { top: 28px; left: 10px; font-size: 1.2rem; transform: rotate(-18deg); animation-delay: 0s; }
-.h2 { top: 65px; left: 2px; font-size: 0.9rem; transform: rotate(10deg); animation-delay: 0.6s; }
-.h3 { bottom: 20px; left: 6px; font-size: 1.7rem; transform: rotate(-12deg); animation-delay: 1.2s; }
-.h4 { top: 18px; right: 12px; font-size: 1.1rem; transform: rotate(16deg); animation-delay: 0.4s; }
-.h5 { top: 48px; right: 0px; font-size: 0.85rem; transform: rotate(-10deg); animation-delay: 1s; }
-.h6 { bottom: 26px; right: 4px; font-size: 1.8rem; transform: rotate(14deg); animation-delay: 0.8s; }
+.h1 { top: 28px; left: 10px; font-size: 1.2rem; animation-delay: 0s; }
+.h2 { top: 65px; left: 2px; font-size: 0.9rem; animation-delay: 0.6s; }
+.h3 { bottom: 20px; left: 6px; font-size: 1.7rem; animation-delay: 1.2s; }
+.h4 { top: 18px; right: 12px; font-size: 1.1rem; animation-delay: 0.4s; }
+.h5 { top: 48px; right: 0px; font-size: 0.85rem; animation-delay: 1s; }
+.h6 { bottom: 26px; right: 4px; font-size: 1.8rem; animation-delay: 0.8s; }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(var(--r, -10deg)); }
-  50% { transform: translateY(-6px) rotate(var(--r, -10deg)); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
 }
 
 .tap-text {
@@ -135,7 +135,6 @@ body {
   font-size: 1.45rem;
   color: #ffffff;
   opacity: 0.9;
-  letter-spacing: 0.5px;
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -147,30 +146,254 @@ body {
 .card {
   background: #ffffff;
   color: #3a4a6b;
-  max-width: 420px;
+  max-width: 440px;
   width: 100%;
-  padding: 36px 28px;
-  border-radius: 20px;
+  padding: 26px 22px;
+  border-radius: 22px;
   text-align: center;
-  box-shadow: 0 18px 40px rgba(45, 70, 128, 0.18);
+  box-shadow: 0 18px 40px rgba(45, 70, 128, 0.2);
+}
+
+.page-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #d7e2fa;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.active {
+  width: 24px;
+  background: #e05a47;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
 }
 
 .card h2 {
   font-family: 'Caveat', cursive;
-  font-size: 2.5rem;
+  font-size: 2.35rem;
   color: #e05a47;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
-.card p {
-  line-height: 1.65;
-  font-size: 1.05rem;
+.letter {
+  line-height: 1.6;
+  font-size: 0.98rem;
   margin-bottom: 16px;
 }
 
-.signature {
+.subtext {
+  font-size: 0.95rem;
+  color: #5c6f94;
+  margin-bottom: 16px;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #7c1d26;
+  padding: 12px 36px;
+  margin-bottom: 16px;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+
+.slide {
+  min-width: 100%;
+  padding: 2px;
+}
+
+.film-frame {
+  background: #fff8f5;
+  color: #4a2328;
+  border-radius: 12px;
+  padding: 22px 14px;
+  border: 2px dashed #e5a9a9;
+}
+
+.slide-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #b83a28;
+  background: #fde6e3;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.slide-caption {
   font-family: 'Caveat', cursive;
-  font-size: 1.5rem;
-  color: #6b88c9;
-  margin-top: 10px;
+  font-size: 1.45rem;
+}
+
+.car-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #7c1d26;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.car-btn.prev { left: 6px; }
+.car-btn.next { right: 6px; }
+
+/* Page 2: Cake */
+.cake-stage {
+  background: #f5f8ff;
+  border-radius: 18px;
+  padding: 22px 16px;
+  margin-bottom: 18px;
+}
+
+.candles {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 6px;
+}
+
+.candle {
+  width: 16px;
+  height: 40px;
+  border: none;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(#ffd166, #f4a261);
+  position: relative;
+  cursor: pointer;
+}
+
+.candle .flame {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 16px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle, #fff3b0, #ff7b00);
+  box-shadow: 0 0 12px #ff9f1c;
+}
+
+.candle.blown .flame {
+  display: none;
+}
+
+.cake-icing {
+  height: 14px;
+  width: 170px;
+  margin: 0 auto -6px;
+  border-radius: 12px 12px 4px 4px;
+  background: #6b2d26;
+}
+
+.cake-base {
+  font-size: 4rem;
+  line-height: 1.1;
+}
+
+/* Page 3: Gifts */
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.gift-card {
+  background: #eef3ff;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 14px 8px;
+  cursor: pointer;
+  color: #3a4a6b;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.gift-card.selected {
+  border-color: #e05a47;
+  background: #fff2f0;
+  transform: translateY(-2px);
+}
+
+.gift-icon {
+  font-size: 1.7rem;
+}
+
+.gift-reveal {
+  background: #f7f9ff;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 0.94rem;
+  color: #3a4a6b;
+  margin-bottom: 16px;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Buttons */
+.nav-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #e05a47;
+  color: #fff;
+}
+
+.btn.ghost {
+  background: #eef3ff;
+  color: #3a4a6b;
+}
+
+.btn.soft {
+  background: #9bb8f5;
+  color: #fff;
 }
