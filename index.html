@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday, Surya! 💌</title>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -32,14 +32,100 @@
     </div>
   </section>
 
-  <!-- MAIN BIRTHDAY PAGE -->
+  <!-- MAIN BIRTHDAY EXPERIENCE (3 PAGES) -->
   <main id="birthday-screen" class="screen hidden">
     <div class="card">
-      <h2>Happy Birthday, Surya! 🎂</h2>
-      <p>
-        Here's your little corner of the internet filled with our best memories, inside jokes, and all the love in the world.
-      </p>
-      <p class="signature">— Your best friend ✨</p>
+      <div class="page-dots" aria-label="Page indicator">
+        <span class="dot active" data-go="0"></span>
+        <span class="dot" data-go="1"></span>
+        <span class="dot" data-go="2"></span>
+      </div>
+
+      <!-- PAGE 1: LETTER + PHOTO CAROUSEL -->
+      <div class="page active" data-page="0">
+        <h2>Happy Birthday, Surya! ❤️</h2>
+        <p class="letter">
+          I hope this year brings you everything your heart has been wishing for. Keep smiling, keep growing, and never lose the beautiful person you are. May life always give you reasons to be happy. Stay blessed, stay special! ❤️
+        </p>
+
+        <div class="carousel" aria-label="Memory carousel">
+          <button type="button" class="car-btn prev" id="prev-slide" aria-label="Previous slide">‹</button>
+          <div class="carousel-track" id="carousel-track">
+            <div class="slide">
+              <div class="film-frame">
+                <span class="slide-badge">01</span>
+                <p class="slide-caption">Main character energy all year ✨</p>
+              </div>
+            </div>
+            <div class="slide">
+              <div class="film-frame">
+                <span class="slide-badge">02</span>
+                <p class="slide-caption">Endless laughs &amp; questionable plans 😄</p>
+              </div>
+            </div>
+            <div class="slide">
+              <div class="film-frame">
+                <span class="slide-badge">03</span>
+                <p class="slide-caption">Here’s to your best chapter yet 🎂</p>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="car-btn next" id="next-slide" aria-label="Next slide">›</button>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn primary" data-next="1">Make a wish →</button>
+        </div>
+      </div>
+
+      <!-- PAGE 2: CAKE & CANDLES -->
+      <div class="page" data-page="1">
+        <h2>Make a Wish, Surya 🕯️</h2>
+        <p class="subtext" id="candle-status">Tap each flame to blow out the candles (3 left)</p>
+
+        <div class="cake-stage">
+          <div class="candles">
+            <button type="button" class="candle lit" aria-label="Blow out candle 1"><span class="flame"></span></button>
+            <button type="button" class="candle lit" aria-label="Blow out candle 2"><span class="flame"></span></button>
+            <button type="button" class="candle lit" aria-label="Blow out candle 3"><span class="flame"></span></button>
+          </div>
+          <div class="cake-icing"></div>
+          <div class="cake-base">🍰</div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn ghost" data-next="0">← Letter</button>
+          <button type="button" class="btn primary" data-next="2">Pick your gift →</button>
+        </div>
+      </div>
+
+      <!-- PAGE 3: CHOOSE YOUR GIFT -->
+      <div class="page" data-page="2">
+        <h2>Yay! Choose Your Gift 🎁</h2>
+        <p class="subtext">Tap one to unwrap your surprise</p>
+
+        <div class="gifts">
+          <button type="button" class="gift-card" data-gift="Treat Voucher: Coffee, snacks, or dessert — officially on me! ☕">
+            <span class="gift-icon">💌</span>
+            <span>Gift 1</span>
+          </button>
+          <button type="button" class="gift-card" data-gift="Memory Reel: Add your favorite photos together in the repo anytime 📸">
+            <span class="gift-icon">💐</span>
+            <span>Gift 2</span>
+          </button>
+          <button type="button" class="gift-card" data-gift="VIP Pass: Zero-judgment advice &amp; loud cheering all year 🎉">
+            <span class="gift-icon">🎁</span>
+            <span>Gift 3</span>
+          </button>
+        </div>
+
+        <div class="gift-reveal" id="gift-reveal">Tap a gift above to see what you unlocked.</div>
+
+        <div class="nav-row">
+          <button type="button" class="btn ghost" data-next="1">← Cake</button>
+          <button type="button" class="btn soft" id="replay-btn">Replay mail</button>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -47,4 +133,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
