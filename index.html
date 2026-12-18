@@ -1,1 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Surya! 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- OPENING SCREEN -->
+  <section id="opening-screen" class="screen active">
+    <div class="mail-wrapper" id="open-btn" role="button" tabindex="0" aria-label="Open birthday mail">
+      <h1 class="mail-title">You've got a mail!</h1>
+
+      <div class="envelope-area">
+        <span class="heart h1">♡</span>
+        <span class="heart h2">♡</span>
+        <span class="heart h3">♥</span>
+        <span class="heart h4">♡</span>
+        <span class="heart h5">♡</span>
+        <span class="heart h6">♥</span>
+
+        <div class="envelope">
+          <div class="flap"></div>
+          <div class="seal"></div>
+        </div>
+      </div>
+
+      <p class="tap-text">Tap to continue</p>
+    </div>
+  </section>
+
+  <!-- MAIN BIRTHDAY PAGE -->
+  <main id="birthday-screen" class="screen hidden">
+    <div class="card">
+      <h2>Happy Birthday, Surya! 🎂</h2>
+      <p>
+        Here's your little corner of the internet filled with our best memories, inside jokes, and all the love in the world.
+      </p>
+      <p class="signature">— Your best friend ✨</p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
 
