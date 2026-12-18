@@ -5,12 +5,18 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   background: #9bb5f8;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
+}
+
+.script-title {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  letter-spacing: 0.3px;
 }
 
 .hidden {
@@ -90,6 +96,41 @@ body {
   margin-bottom: 6px;
 }
 
+/* Age Counter */
+.counter-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.age-counter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.age-box {
+  background: #fff5f4;
+  border: 1px solid #f4d8d8;
+  border-radius: 14px;
+  padding: 8px 6px;
+}
+
+.age-box span {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #d94b3d;
+}
+
+.age-box small {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #5b6478;
+}
+
 /* Pages */
 .page {
   display: none;
@@ -100,7 +141,8 @@ body {
   display: block;
 }
 
-h2 {
+h2,
+.bouquet-title {
   margin: 6px 0;
   color: #d94b3d;
 }
@@ -257,11 +299,11 @@ h2 {
   line-height: 1.55;
 }
 
-/* 3D Carousel */
+/* Auto-Scrolling 3D Carousel */
 .memories-heading {
   margin: 0 0 12px;
-  font-weight: 600;
-  color: #5b3a3a;
+  font-size: 1.15rem;
+  color: #8c2d25;
 }
 
 .carousel-3d-stage {
@@ -278,7 +320,7 @@ h2 {
   width: 170px;
   height: 190px;
   transform-style: preserve-3d;
-  transition: transform 0.55s ease;
+  transition: transform 0.6s ease;
 }
 
 .card-3d {
@@ -330,6 +372,12 @@ h2 {
   object-fit: cover;
 }
 
+.bouquet-fallback {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: #8c2d25;
+}
+
 /* Buttons */
 .nav-row {
   display: flex;
@@ -370,4 +418,4 @@ h2 {
 
 .music-toggle.muted {
   opacity: 0.55;
-}
+    }
