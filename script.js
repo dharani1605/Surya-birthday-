@@ -48,8 +48,24 @@ const panelLetter = document.getElementById('gift-panel-letter');
 const panelCarousel = document.getElementById('gift-panel-carousel');
 const panelBouquet = document.getElementById('gift-panel-bouquet');
 const typewriterEl = document.getElementById('typewriter-text');
-const replayBtn = document.getElementById('replay-btn');
+const bouquetPhotoFrame = document.getElementById('bouquet-photo-frame');
+let bouquetPhotoTimer = null;
 
+function scheduleBouquetPhotoHide() {
+  if (bouquetPhotoTimer) clearTimeout(bouquetPhotoTimer);
+  if (!bouquetPhotoFrame) return;
+
+  bouquetPhotoFrame.style.display = '';
+  bouquetPhotoFrame.style.opacity = '1';
+  bouquetPhotoFrame.style.transition = 'opacity 0.4s ease';
+
+  bouquetPhotoTimer = setTimeout(() => {
+    bouquetPhotoFrame.style.opacity = '0';
+    setTimeout(() => {
+      bouquetPhotoFrame.style.display = 'none';
+    }, 400);
+  }, 5000);
+}
 const bgm = document.getElementById('bgm');
 const musicToggle = document.getElementById('music-toggle');
 
