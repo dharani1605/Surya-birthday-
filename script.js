@@ -1,5 +1,6 @@
 const PASSCODE = '1999';
 const AUDIO_SRC = './Happy-Days(chosic.com).mp3';
+const BIRTH_DATE = new Date(1999, 11, 19); // Adjust month/day if Surya's exact birth date differs
 
 const LETTER_MESSAGE = `Happy Birthday, Surya! ❤️
 
@@ -25,15 +26,43 @@ const panelBouquet = document.getElementById('gift-panel-bouquet');
 const typewriterEl = document.getElementById('typewriter-text');
 const mailGiftsLine = document.getElementById('mail-gifts-line');
 
+const bouquetPhoto = document.getElementById('bouquet-photo');
+const bouquetFallback = document.getElementById('bouquet-fallback');
+
 const carouselEl = document.getElementById('carousel-3d');
 const carouselCards = document.querySelectorAll('.card-3d');
 const prevBtn = document.getElementById('prev-3d');
 const nextBtn = document.getElementById('next-3d');
 let carouselIndex = 0;
+let carouselAutoTimer = null;
 
 let typewriterTimer = null;
 const bgm = document.getElementById('bgm');
 const musicToggle = document.getElementById('music-toggle');
+
+function updateAgeCounter() {
+  const now = new Date();
+  let years = now.getFullYear() - BIRTH_DATE.getFullYear();
+  let months = now.getMonth() - BIRTH_DATE.getMonth();
+  let days = now.getDate() - BIRTH_DATE.getDate();
+
+  if (days < 0) {
+    const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    days += prevMonthDays;
+    months -= 1;
+  }
+  if (months < 0) {
+    months += 12;
+    years -= 1;
+  }
+
+  const yearsEl = document.getElementById('age-years');
+  const monthsEl = document.getElementById('age-months');
+  const daysEl = document.getElementById('age-days');
+  if (yearsEl) yearsEl.textContent = Math.max(0, years);
+  if (monthsEl) monthsEl.textContent = Math.max(0, months);
+  if (daysEl) daysEl.textContent = Math.max(0, days);
+}
 
 function syncMusicButton() {
   if (!musicToggle || !bgm) return;
@@ -97,6 +126,7 @@ document.querySelectorAll('.key-btn').forEach((btn) => {
 openMailBtn?.addEventListener('click', () => {
   mailScreen?.classList.add('hidden');
   mainApp?.classList.remove('hidden');
+  updateAgeCounter();
   playBgm();
   showPage(0);
 });
@@ -109,6 +139,8 @@ function showPage(index) {
   if (index === 1) {
     mailGiftsLine?.classList.remove('hidden');
     showGiftView('letter');
+  } else {
+    stopCarouselAutoScroll();
   }
 }
 
@@ -149,16 +181,41 @@ function layoutCarousel() {
   carouselEl.style.transform = `translateZ(-${radius}px) rotateY(${-carouselIndex * angle}deg)`;
 }
 
+function startCarouselAutoScroll() {
+  stopCarouselAutoScroll();
+  layoutCarousel();
+  carouselAutoTimer = setInterval(() => {
+    const total = carouselCards.length || 1;
+    carouselIndex = (carouselIndex + 1) % total;
+    layoutCarousel();
+  }, 2400);
+}
+
+function stopCarouselAutoScroll() {
+  if (carouselAutoTimer) {
+    clearInterval(carouselAutoTimer);
+    carouselAutoTimer = null;
+  }
+}
+
 prevBtn?.addEventListener('click', () => {
   const total = carouselCards.length || 1;
   carouselIndex = (carouselIndex - 1 + total) % total;
-  layoutCarousel();
+  startCarouselAutoScroll();
 });
 
 nextBtn?.addEventListener('click', () => {
   const total = carouselCards.length || 1;
   carouselIndex = (carouselIndex + 1) % total;
-  layoutCarousel();
+  startCarouselAutoScroll();
+});
+
+bouquetPhoto?.addEventListener('error', () => {
+  bouquetFallback?.classList.remove('hidden');
+});
+
+bouquetPhoto?.addEventListener('load', () => {
+  bouquetFallback?.classList.add('hidden');
 });
 
 function showGiftView(view) {
@@ -171,10 +228,12 @@ function showGiftView(view) {
   panelBouquet?.classList.toggle('hidden', view !== 'bouquet');
 
   if (view === 'letter') {
+    stopCarouselAutoScroll();
     startTypewriter(LETTER_MESSAGE);
   } else if (view === 'carousel') {
-    layoutCarousel();
+    startCarouselAutoScroll();
   } else if (view === 'bouquet') {
+    stopCarouselAutoScroll();
     burstConfetti(120);
   }
 }
@@ -220,4 +279,6 @@ musicToggle?.addEventListener('click', () => {
   }
 });
 
+updateAgeCounter();
 syncMusicButton();
+                                              
