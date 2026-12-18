@@ -1,6 +1,18 @@
+const PASSCODE = '1999';
+const AUDIO_SRC = './Happy-Days(chosic.com).mp3';
+
 const LETTER_MESSAGE = `Happy Birthday, Surya! ❤️
 
 I hope this year brings you everything your heart has been wishing for. Keep smiling, keep growing, and never lose the beautiful person you are. May life always give you reasons to be happy. Stay blessed, stay special! ❤️`;
+
+const lockScreen = document.getElementById('lock-screen');
+const mailScreen = document.getElementById('mail-screen');
+const mainApp = document.getElementById('main-app');
+const openMailBtn = document.getElementById('open-mail-btn');
+
+const pinDots = document.querySelectorAll('.pin-dot');
+const pinError = document.getElementById('pin-error');
+let enteredPin = '';
 
 const pages = document.querySelectorAll('.page');
 const candles = document.querySelectorAll('.candle');
@@ -13,13 +25,81 @@ const panelBouquet = document.getElementById('gift-panel-bouquet');
 const typewriterEl = document.getElementById('typewriter-text');
 const mailGiftsLine = document.getElementById('mail-gifts-line');
 
-const bouquetPhotoFrame = document.getElementById('bouquet-photo-frame');
-const bouquetPhoto = document.getElementById('bouquet-photo');
-let bouquetPhotoTimer = null;
-let typewriterTimer = null;
+const carouselEl = document.getElementById('carousel-3d');
+const carouselCards = document.querySelectorAll('.card-3d');
+const prevBtn = document.getElementById('prev-3d');
+const nextBtn = document.getElementById('next-3d');
+let carouselIndex = 0;
 
+let typewriterTimer = null;
 const bgm = document.getElementById('bgm');
 const musicToggle = document.getElementById('music-toggle');
+
+function syncMusicButton() {
+  if (!musicToggle || !bgm) return;
+  musicToggle.classList.toggle('muted', bgm.paused);
+}
+
+function playBgm() {
+  if (!bgm) return;
+  if (!bgm.getAttribute('src')) {
+    bgm.src = AUDIO_SRC;
+  }
+  bgm.volume = 0.25;
+  bgm.play().then(syncMusicButton).catch(syncMusicButton);
+}
+
+function updatePinDots() {
+  pinDots.forEach((dot, i) => {
+    dot.classList.toggle('filled', i < enteredPin.length);
+  });
+}
+
+document.querySelectorAll('.key-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.key;
+    const action = btn.dataset.action;
+
+    if (action === 'clear') {
+      enteredPin = '';
+      pinError.textContent = '';
+      updatePinDots();
+      return;
+    }
+
+    if (action === 'back') {
+      enteredPin = enteredPin.slice(0, -1);
+      pinError.textContent = '';
+      updatePinDots();
+      return;
+    }
+
+    if (!key || enteredPin.length >= 4) return;
+    enteredPin += key;
+    pinError.textContent = '';
+    updatePinDots();
+
+    if (enteredPin.length === 4) {
+      if (enteredPin === PASSCODE) {
+        lockScreen?.classList.add('hidden');
+        mailScreen?.classList.remove('hidden');
+      } else {
+        pinError.textContent = 'Incorrect passcode. Try again.';
+        setTimeout(() => {
+          enteredPin = '';
+          updatePinDots();
+        }, 450);
+      }
+    }
+  });
+});
+
+openMailBtn?.addEventListener('click', () => {
+  mailScreen?.classList.add('hidden');
+  mainApp?.classList.remove('hidden');
+  playBgm();
+  showPage(0);
+});
 
 function showPage(index) {
   pages.forEach((page, i) => {
@@ -27,10 +107,8 @@ function showPage(index) {
   });
 
   if (index === 1) {
-    if (mailGiftsLine) mailGiftsLine.classList.remove('hidden');
+    mailGiftsLine?.classList.remove('hidden');
     showGiftView('letter');
-  } else {
-    clearTimeout(bouquetPhotoTimer);
   }
 }
 
@@ -59,21 +137,29 @@ function startTypewriter(text) {
   }, 24);
 }
 
-function scheduleBouquetPhotoHide() {
-  if (bouquetPhotoTimer) clearTimeout(bouquetPhotoTimer);
-  if (!bouquetPhotoFrame) return;
+function layoutCarousel() {
+  const total = carouselCards.length;
+  if (!total || !carouselEl) return;
+  const angle = 360 / total;
+  const radius = 190;
 
-  bouquetPhotoFrame.style.display = '';
-  bouquetPhotoFrame.style.opacity = '1';
-  bouquetPhotoFrame.style.transition = 'opacity 0.4s ease';
-
-  bouquetPhotoTimer = setTimeout(() => {
-    bouquetPhotoFrame.style.opacity = '0';
-    setTimeout(() => {
-      bouquetPhotoFrame.style.display = 'none';
-    }, 400);
-  }, 5000);
+  carouselCards.forEach((card, i) => {
+    card.style.transform = `rotateY(${i * angle}deg) translateZ(${radius}px)`;
+  });
+  carouselEl.style.transform = `translateZ(-${radius}px) rotateY(${-carouselIndex * angle}deg)`;
 }
+
+prevBtn?.addEventListener('click', () => {
+  const total = carouselCards.length || 1;
+  carouselIndex = (carouselIndex - 1 + total) % total;
+  layoutCarousel();
+});
+
+nextBtn?.addEventListener('click', () => {
+  const total = carouselCards.length || 1;
+  carouselIndex = (carouselIndex + 1) % total;
+  layoutCarousel();
+});
 
 function showGiftView(view) {
   giftCards.forEach((card) => {
@@ -85,16 +171,11 @@ function showGiftView(view) {
   panelBouquet?.classList.toggle('hidden', view !== 'bouquet');
 
   if (view === 'letter') {
-    clearTimeout(bouquetPhotoTimer);
     startTypewriter(LETTER_MESSAGE);
+  } else if (view === 'carousel') {
+    layoutCarousel();
   } else if (view === 'bouquet') {
-    if (bouquetPhoto && !bouquetPhoto.complete) {
-      bouquetPhoto.src = './Screenshot_2026_1218_232221.jpg';
-    }
     burstConfetti(120);
-    scheduleBouquetPhotoHide();
-  } else {
-    clearTimeout(bouquetPhotoTimer);
   }
 }
 
@@ -124,14 +205,19 @@ document.querySelectorAll('[data-next]').forEach((btn) => {
   });
 });
 
-if (bgm) bgm.volume = 0.25;
+if (bgm) {
+  bgm.volume = 0.25;
+  bgm.addEventListener('play', syncMusicButton);
+  bgm.addEventListener('pause', syncMusicButton);
+}
+
 musicToggle?.addEventListener('click', () => {
-  if (!bgm || !bgm.src) return;
+  if (!bgm) return;
   if (bgm.paused) {
-    bgm.play().catch(() => {});
+    playBgm();
   } else {
     bgm.pause();
   }
 });
 
-showPage(0);
+syncMusicButton();
