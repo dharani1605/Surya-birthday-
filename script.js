@@ -1,68 +1,35 @@
 const PASSCODE = '1999';
 const AUDIO_SRC = './Happy-Days(chosic.com).mp3';
-const BIRTH_DATE = new Date(1999, 11, 19); // Adjust month/day if Surya's exact birth date differs
 
-const LETTER_MESSAGE = `Happy Birthday, Surya! ❤️
-
-I hope this year brings you everything your heart has been wishing for. Keep smiling, keep growing, and never lose the beautiful person you are. May life always give you reasons to be happy. Stay blessed, stay special! ❤️`;
+const LETTER_MESSAGE = `"Happy birthday to the love of my life. Thank you for walking into my world and making every single day feel like magic. I hope this new year of your life brings you as much joy, love, and happiness as you bring to mine. I love you, today and forever."`;
 
 const lockScreen = document.getElementById('lock-screen');
-const mailScreen = document.getElementById('mail-screen');
+const landingScreen = document.getElementById('landing-screen');
 const mainApp = document.getElementById('main-app');
-const openMailBtn = document.getElementById('open-mail-btn');
+const openCakeBtn = document.getElementById('open-cake-btn');
+const clickMeBtn = document.getElementById('click-me-btn');
 
 const pinDots = document.querySelectorAll('.pin-dot');
 const pinError = document.getElementById('pin-error');
 let enteredPin = '';
 
-const pages = document.querySelectorAll('.page');
+const views = {
+  cake: document.getElementById('view-cake'),
+  hub: document.getElementById('view-hub'),
+  flower: document.getElementById('view-flower'),
+  message: document.getElementById('view-message'),
+};
+
 const candles = document.querySelectorAll('.candle');
 const candleStatus = document.getElementById('candle-status');
-const giftCards = document.querySelectorAll('.gift-card');
-
-const panelLetter = document.getElementById('gift-panel-letter');
-const panelCarousel = document.getElementById('gift-panel-carousel');
-const panelBouquet = document.getElementById('gift-panel-bouquet');
 const typewriterEl = document.getElementById('typewriter-text');
-const mailGiftsLine = document.getElementById('mail-gifts-line');
-
 const bouquetPhoto = document.getElementById('bouquet-photo');
 const bouquetFallback = document.getElementById('bouquet-fallback');
-
-const carouselEl = document.getElementById('carousel-3d');
-const carouselCards = document.querySelectorAll('.card-3d');
-const prevBtn = document.getElementById('prev-3d');
-const nextBtn = document.getElementById('next-3d');
-let carouselIndex = 0;
-let carouselAutoTimer = null;
-
-let typewriterTimer = null;
 const bgm = document.getElementById('bgm');
 const musicToggle = document.getElementById('music-toggle');
 
-function updateAgeCounter() {
-  const now = new Date();
-  let years = now.getFullYear() - BIRTH_DATE.getFullYear();
-  let months = now.getMonth() - BIRTH_DATE.getMonth();
-  let days = now.getDate() - BIRTH_DATE.getDate();
-
-  if (days < 0) {
-    const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-    days += prevMonthDays;
-    months -= 1;
-  }
-  if (months < 0) {
-    months += 12;
-    years -= 1;
-  }
-
-  const yearsEl = document.getElementById('age-years');
-  const monthsEl = document.getElementById('age-months');
-  const daysEl = document.getElementById('age-days');
-  if (yearsEl) yearsEl.textContent = Math.max(0, years);
-  if (monthsEl) monthsEl.textContent = Math.max(0, months);
-  if (daysEl) daysEl.textContent = Math.max(0, days);
-}
+let typewriterTimer = null;
+let bgmStartedByCandles = false;
 
 function syncMusicButton() {
   if (!musicToggle || !bgm) return;
@@ -71,9 +38,7 @@ function syncMusicButton() {
 
 function playBgm() {
   if (!bgm) return;
-  if (!bgm.getAttribute('src')) {
-    bgm.src = AUDIO_SRC;
-  }
+  if (!bgm.getAttribute('src')) bgm.src = AUDIO_SRC;
   bgm.volume = 0.25;
   bgm.play().then(syncMusicButton).catch(syncMusicButton);
 }
@@ -82,6 +47,40 @@ function updatePinDots() {
   pinDots.forEach((dot, i) => {
     dot.classList.toggle('filled', i < enteredPin.length);
   });
+}
+
+function burstConfetti(count = 110) {
+  if (typeof confetti !== 'function') return;
+  confetti({
+    particleCount: count,
+    spread: 75,
+    origin: { y: 0.6 },
+    colors: ['#ff8a80', '#ffffff', '#ffd54f', '#f4d8d8'],
+  });
+}
+
+function startTypewriter(text) {
+  if (!typewriterEl) return;
+  clearInterval(typewriterTimer);
+  typewriterEl.textContent = '';
+  let i = 0;
+  typewriterTimer = setInterval(() => {
+    typewriterEl.textContent += text.charAt(i);
+    i += 1;
+    if (i >= text.length) clearInterval(typewriterTimer);
+  }, 24);
+}
+
+function showView(name) {
+  Object.entries(views).forEach(([key, el]) => {
+    el?.classList.toggle('active', key === name);
+  });
+
+  if (name === 'message') {
+    startTypewriter(LETTER_MESSAGE);
+  } else if (name === 'flower') {
+    burstConfetti(100);
+  }
 }
 
 document.querySelectorAll('.key-btn').forEach((btn) => {
@@ -111,7 +110,7 @@ document.querySelectorAll('.key-btn').forEach((btn) => {
     if (enteredPin.length === 4) {
       if (enteredPin === PASSCODE) {
         lockScreen?.classList.add('hidden');
-        mailScreen?.classList.remove('hidden');
+        landingScreen?.classList.remove('hidden');
       } else {
         pinError.textContent = 'Incorrect passcode. Try again.';
         setTimeout(() => {
@@ -123,91 +122,19 @@ document.querySelectorAll('.key-btn').forEach((btn) => {
   });
 });
 
-openMailBtn?.addEventListener('click', () => {
-  mailScreen?.classList.add('hidden');
+function enterCakeView() {
+  landingScreen?.classList.add('hidden');
   mainApp?.classList.remove('hidden');
-  updateAgeCounter();
-  playBgm();
-  showPage(0);
-});
+  showView('cake');
+}
 
-function showPage(index) {
-  pages.forEach((page, i) => {
-    page.classList.toggle('active', i === index);
+openCakeBtn?.addEventListener('click', enterCakeView);
+clickMeBtn?.addEventListener('click', enterCakeView);
+
+document.querySelectorAll('[data-open]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    showView(btn.dataset.open);
   });
-
-  if (index === 1) {
-    mailGiftsLine?.classList.remove('hidden');
-    showGiftView('letter');
-  } else {
-    stopCarouselAutoScroll();
-  }
-}
-
-function burstConfetti(count = 100) {
-  if (typeof confetti !== 'function') return;
-  confetti({
-    particleCount: count,
-    spread: 75,
-    origin: { y: 0.6 },
-    colors: ['#ff8a80', '#ffffff', '#ffd54f', '#80d8ff'],
-  });
-}
-
-function startTypewriter(text) {
-  if (!typewriterEl) return;
-  clearInterval(typewriterTimer);
-  typewriterEl.textContent = '';
-  let i = 0;
-
-  typewriterTimer = setInterval(() => {
-    typewriterEl.textContent += text.charAt(i);
-    i += 1;
-    if (i >= text.length) {
-      clearInterval(typewriterTimer);
-    }
-  }, 24);
-}
-
-function layoutCarousel() {
-  const total = carouselCards.length;
-  if (!total || !carouselEl) return;
-  const angle = 360 / total;
-  const radius = 190;
-
-  carouselCards.forEach((card, i) => {
-    card.style.transform = `rotateY(${i * angle}deg) translateZ(${radius}px)`;
-  });
-  carouselEl.style.transform = `translateZ(-${radius}px) rotateY(${-carouselIndex * angle}deg)`;
-}
-
-function startCarouselAutoScroll() {
-  stopCarouselAutoScroll();
-  layoutCarousel();
-  carouselAutoTimer = setInterval(() => {
-    const total = carouselCards.length || 1;
-    carouselIndex = (carouselIndex + 1) % total;
-    layoutCarousel();
-  }, 2400);
-}
-
-function stopCarouselAutoScroll() {
-  if (carouselAutoTimer) {
-    clearInterval(carouselAutoTimer);
-    carouselAutoTimer = null;
-  }
-}
-
-prevBtn?.addEventListener('click', () => {
-  const total = carouselCards.length || 1;
-  carouselIndex = (carouselIndex - 1 + total) % total;
-  startCarouselAutoScroll();
-});
-
-nextBtn?.addEventListener('click', () => {
-  const total = carouselCards.length || 1;
-  carouselIndex = (carouselIndex + 1) % total;
-  startCarouselAutoScroll();
 });
 
 bouquetPhoto?.addEventListener('error', () => {
@@ -218,26 +145,6 @@ bouquetPhoto?.addEventListener('load', () => {
   bouquetFallback?.classList.add('hidden');
 });
 
-function showGiftView(view) {
-  giftCards.forEach((card) => {
-    card.classList.toggle('active', card.dataset.giftView === view);
-  });
-
-  panelLetter?.classList.toggle('hidden', view !== 'letter');
-  panelCarousel?.classList.toggle('hidden', view !== 'carousel');
-  panelBouquet?.classList.toggle('hidden', view !== 'bouquet');
-
-  if (view === 'letter') {
-    stopCarouselAutoScroll();
-    startTypewriter(LETTER_MESSAGE);
-  } else if (view === 'carousel') {
-    startCarouselAutoScroll();
-  } else if (view === 'bouquet') {
-    stopCarouselAutoScroll();
-    burstConfetti(120);
-  }
-}
-
 candles.forEach((candle) => {
   candle.addEventListener('click', () => {
     candle.classList.toggle('blown');
@@ -246,21 +153,15 @@ candles.forEach((candle) => {
       candleStatus.textContent =
         remaining > 0
           ? `Tap each flame to blow out the candles (${remaining} left)`
-          : 'All candles blown out! Tap "Pick your gift →"';
+          : 'All candles blown out! Happy 28th, Surya! 🎉';
     }
-    if (remaining === 0) burstConfetti(140);
-  });
-});
-
-giftCards.forEach((card) => {
-  card.addEventListener('click', () => {
-    showGiftView(card.dataset.giftView);
-  });
-});
-
-document.querySelectorAll('[data-next]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    showPage(Number(btn.dataset.next));
+    if (remaining === 0) {
+      burstConfetti(140);
+      if (!bgmStartedByCandles) {
+        bgmStartedByCandles = true;
+        playBgm();
+      }
+    }
   });
 });
 
@@ -272,13 +173,8 @@ if (bgm) {
 
 musicToggle?.addEventListener('click', () => {
   if (!bgm) return;
-  if (bgm.paused) {
-    playBgm();
-  } else {
-    bgm.pause();
-  }
+  if (bgm.paused) playBgm();
+  else bgm.pause();
 });
 
-updateAgeCounter();
 syncMusicButton();
-                                              
