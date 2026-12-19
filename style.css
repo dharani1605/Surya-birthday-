@@ -369,6 +369,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 15%;
 }
 
 .mine-tag {
@@ -417,10 +418,9 @@ body {
   border-radius: 999px;
   background: #221410;
 }
-
 .booth-viewport {
-  width: 80%;
-  height: 330px;
+  width: 88%;
+  height: 390px;
   overflow: hidden;
   position: relative;
 }
@@ -440,14 +440,15 @@ body {
   border: 2px dashed #e2d8d0;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
 }
-
 .stamp-frame img {
   width: 100%;
-  height: 150px;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  max-height: 280px;
   object-fit: cover;
+  object-position: center 15%;
   display: block;
 }
-
 @keyframes booth-scroll {
   0% {
     transform: translateY(-50%);
