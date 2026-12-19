@@ -1,7 +1,9 @@
 const PASSCODE = '1999';
 const AUDIO_SRC = './Happy-Days(chosic.com).mp3';
 
-const LETTER_MESSAGE = `"Happy birthday to the love of my life. Thank you for walking into my world and making every single day feel like magic. I hope this new year of your life brings you as much joy, love, and happiness as you bring to mine. I love you, today and forever."`;
+const LETTER_MESSAGE = `"Happy Birthday, Surya! ❤️
+
+I hope this year brings you everything your heart has been wishing for. Keep smiling, keep growing, and never lose the beautiful person you are. May life always give you reasons to be happy. Stay blessed, stay special!"`;
 
 const lockScreen = document.getElementById('lock-screen');
 const landingScreen = document.getElementById('landing-screen');
