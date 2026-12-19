@@ -6,18 +6,19 @@
   <title>Happy Birthday, Surya</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <audio id="bgm" src="./Happy-Days(chosic.com).mp3" loop preload="auto"></audio>
-  <button type="button" id="music-toggle" class="music-toggle" aria-label="Toggle music">♪</button>
+  <button type="button" id="music-toggle" class="music-toggle muted" aria-label="Toggle music">♪</button>
 
-  <!-- 4-DIGIT PASSCODE LOCK SCREEN -->
-  <section id="lock-screen" class="lock-screen" aria-label="Passcode lock screen">
+  <!-- 1. PASSCODE LOCK SCREEN -->
+  <section id="lock-screen" class="screen lock-screen" aria-label="Passcode lock screen">
     <div class="lock-card">
+      <p class="lock-eyebrow">Hey, it's your bday</p>
       <h2 class="script-title">Enter Passcode</h2>
-      <p class="subtext">4-digit code to unlock Surya's birthday surprise</p>
+      <p class="subtext">4-digit code to unlock Surya's surprise</p>
       <div class="pin-dots" aria-hidden="true">
         <span class="pin-dot"></span>
         <span class="pin-dot"></span>
@@ -42,112 +43,128 @@
     </div>
   </section>
 
-  <!-- OPEN MAIL SCREEN -->
-  <section id="mail-screen" class="mail-screen hidden" aria-label="Birthday mail">
-    <div class="mail-card">
-      <div class="mail-icon" aria-hidden="true">💌</div>
-      <h2 class="script-title">You've got a mail!</h2>
-      <p class="subtext">Tap below to open your letter, age counter, and gifts.</p>
-      <button type="button" id="open-mail-btn" class="btn primary">Open Mail</button>
+  <!-- 2. CRIMSON HAPPY BIRTHDAY LANDING SCREEN -->
+  <section id="landing-screen" class="screen landing-screen hidden" aria-label="Happy Birthday">
+    <div class="landing-stage">
+      <div class="envelope-scene" id="open-cake-btn" role="button" tabindex="0" aria-label="Open birthday cake">
+        <div class="deco-camera" aria-hidden="true">📷</div>
+        <div class="env-card">
+          <p class="env-script">Happy<br />Birthday</p>
+          <span class="env-hearts" aria-hidden="true">♥ ♥</span>
+        </div>
+        <div class="deco-bouquet" aria-hidden="true">💐</div>
+      </div>
+      <button type="button" id="click-me-btn" class="click-me-btn">click me!</button>
     </div>
   </section>
 
-  <!-- MAIN APP -->
-  <main id="main-app" class="app hidden">
-    <!-- PAGE 0: COUNTER + CAKE & CANDLES -->
-    <section class="page" data-page="0">
-      <p class="counter-eyebrow">You have completed</p>
-      <div class="age-counter" aria-label="Age counter">
-        <div class="age-box"><span id="age-years">27</span><small>YEARS</small></div>
-        <div class="age-box"><span id="age-months">0</span><small>MONTHS</small></div>
-        <div class="age-box"><span id="age-days">0</span><small>DAYS</small></div>
-      </div>
-
-      <h2 class="script-title">Make a Wish, Surya</h2>
-      <p id="candle-status" class="subtext">Tap each flame to blow out the candles (3 left)</p>
-
-      <div class="cake-stage">
-        <div class="candles-row">
-          <button type="button" class="candle" aria-label="Candle 1"><span class="flame"></span></button>
-          <button type="button" class="candle" aria-label="Candle 2"><span class="flame"></span></button>
-          <button type="button" class="candle" aria-label="Candle 3"><span class="flame"></span></button>
+  <!-- 3. MAIN APP -->
+  <main id="main-app" class="app-wrap hidden">
+    <!-- CAKE & 28TH YEAR COUNTER (FIRST PAGE AFTER LANDING) -->
+    <section class="view active" id="view-cake" aria-label="Cake and candles">
+      <div class="cake-card">
+        <p class="counter-eyebrow">Celebrating your</p>
+        <div class="age-counter" aria-label="Age counter">
+          <div class="age-box"><span id="age-years">28</span><small>YEARS</small></div>
+          <div class="age-box"><span id="age-months">0</span><small>MONTHS</small></div>
+          <div class="age-box"><span id="age-days">0</span><small>DAYS</small></div>
         </div>
-        <div class="cake-plate"></div>
-        <div class="cake-slice" aria-hidden="true">🍰</div>
-      </div>
 
-      <div class="nav-row">
-        <button type="button" class="btn primary" data-next="1">Pick your gift →</button>
+        <h2 class="script-title">Make a Wish, Surya</h2>
+        <p id="candle-status" class="subtext">Tap each flame to blow out the candles (3 left)</p>
+
+        <div class="cake-stage">
+          <div class="candles-row">
+            <button type="button" class="candle" aria-label="Candle 1"><span class="flame"></span></button>
+            <button type="button" class="candle" aria-label="Candle 2"><span class="flame"></span></button>
+            <button type="button" class="candle" aria-label="Candle 3"><span class="flame"></span></button>
+          </div>
+          <div class="cake-plate"></div>
+          <div class="cake-slice" aria-hidden="true">🍰</div>
+        </div>
+
+        <div class="nav-center">
+          <button type="button" class="btn primary-btn" data-open="hub">Choose Your Gift →</button>
+        </div>
       </div>
     </section>
 
-    <!-- PAGE 1: POST-MAIL LINE + GIFT PICKER + GIFT VIEWS -->
-    <section class="page" data-page="1">
-      <p id="mail-gifts-line" class="mail-gifts-line">
-        Opened your mail — now unwrap your gifts below ✨
-      </p>
-
-      <h2 class="script-title">Yay! Choose Your Gift 🎁</h2>
-      <p class="subtext">Tap one to unwrap your surprise</p>
-
-      <div class="gifts">
-        <button type="button" class="gift-card" data-gift-view="letter">
-          <span class="gift-icon">💌</span>
-          <span>Letter Gift</span>
-        </button>
-        <button type="button" class="gift-card" data-gift-view="carousel">
-          <span class="gift-icon">🎞️</span>
-          <span>3D Carousel</span>
-        </button>
-        <button type="button" class="gift-card" data-gift-view="bouquet">
-          <span class="gift-icon">💐</span>
-          <span>Flower Bouquet</span>
-        </button>
-      </div>
-
-      <!-- GIFT VIEW A: LETTER -->
-      <div class="gift-panel hidden" id="gift-panel-letter">
-        <div class="typewriter-box">
-          <p id="typewriter-text" class="typewriter-text"></p>
+    <!-- CHOOSE YOUR GIFT HUB -->
+    <section class="view" id="view-hub" aria-label="Choose your gift">
+      <div class="hub-card">
+        <h2 class="hub-title">CHOOSE YOUR GIFT</h2>
+        <div class="hub-grid">
+          <button type="button" class="hub-item" data-open="flower">
+            <span class="hub-icon">💐</span>
+            <span class="hub-label">FLOWER</span>
+          </button>
+          <button type="button" class="hub-item" data-open="message">
+            <span class="hub-icon">✉️</span>
+            <span class="hub-label">MESSAGE</span>
+          </button>
+          <button type="button" class="hub-item" data-open="cake">
+            <span class="hub-icon">🎂</span>
+            <span class="hub-label">CAKE</span>
+          </button>
         </div>
       </div>
+    </section>
 
-      <!-- GIFT VIEW B: AUTO-SCROLLING 3D CAROUSEL -->
-      <div class="gift-panel hidden" id="gift-panel-carousel">
-        <div class="carousel-3d-wrap" id="carousel-3d-wrap" aria-label="Special memories 3D carousel">
-          <p class="memories-heading script-title">photo gallery</p>
-          <div class="carousel-3d-stage">
-            <div class="carousel-3d" id="carousel-3d">
-              <div class="card-3d"><img src="./Screenshot_2026_1218_231920.jpg" alt="Memory 1" /></div>
-              <div class="card-3d"><img src="./Screenshot_2026_1218_230905.jpg" alt="Memory 2" /></div>
-              <div class="card-3d"><img src="./Screenshot_2026_1218_230834.jpg" alt="Memory 3" /></div>
-              <div class="card-3d"><img src="./Screenshot_2026_1218_230826.jpg" alt="Memory 4" /></div>
-              <div class="card-3d"><img src="./Screenshot_2026_1218_230818.jpg" alt="Memory 5" /></div>
-            </div>
-          </div>
-          <div class="carousel-3d-controls">
-            <button type="button" class="car-btn-3d" id="prev-3d" aria-label="Previous photo">‹</button>
-            <button type="button" class="car-btn-3d" id="next-3d" aria-label="Next photo">›</button>
-          </div>
+    <!-- SEPARATE GIFT VIEW 1: FLOWER BOUQUET -->
+    <section class="view" id="view-flower" aria-label="Flower bouquet">
+      <div class="mocha-card flower-card">
+        <div class="flower-copy">
+          <h2 class="flower-title">FLOWER FOR YOU</h2>
+          <p class="flower-caption">Since we never took one, AI made one for us. 🥹❤️</p>
         </div>
-      </div>
-
-      <!-- GIFT VIEW C: FLOWER BOUQUET -->
-      <div class="gift-panel hidden" id="gift-panel-bouquet">
-        <div class="bouquet-box">
-          <div class="bouquet-flowers" aria-hidden="true">🌷💐🌹</div>
-          <h3 class="bouquet-title script-title">Happiest Birthday Surya ❤️✨</h3>
-          <div class="bouquet-photo-frame" id="bouquet-photo-frame">
-            <img id="bouquet-photo" src="./Screenshot_2026_1218_23222y1.jpg" alt="Surya" />
+        <div class="bouquet-wrap">
+          <span class="lily lily-top" aria-hidden="true">🌷</span>
+          <div class="bouquet-photo-ring">
+            <img id="bouquet-photo" src="./Screenshot_2026_1218_232212.jpg" alt="Surya" />
+          </div>
+          <div class="kraft-cone" aria-hidden="true">
+            <div class="twine-bow">🎀</div>
           </div>
           <p id="bouquet-fallback" class="bouquet-fallback hidden">
-            Photo file <code>Screenshot_2026_1218_232212.jpg</code> 
+            Could not load <code>Screenshot_2026_1218_232212.jpg</code> — make sure it is in the root of <code>main</code>.
           </p>
         </div>
+        <button type="button" class="btn back-btn" data-open="hub">← Choose Another Gift</button>
       </div>
+    </section>
 
-      <div class="nav-row">
-        <button type="button" class="btn ghost" data-next="0">← Cake</button>
+    <!-- SEPARATE GIFT VIEW 2: MESSAGE + PHOTO BOOTH STRIP -->
+    <section class="view" id="view-message" aria-label="Birthday message and photo booth">
+      <div class="message-split">
+        <div class="message-left">
+          <div class="heart-frame" aria-hidden="true">
+            <img src="./Screenshot_2026_1218_231920.jpg" alt="Surya memory" />
+          </div>
+          <p class="mine-tag">“You’re mine.</p>
+          <p id="typewriter-text" class="typewriter-text"></p>
+        </div>
+        <div class="message-right">
+          <div class="booth-slot" aria-hidden="true">
+            <div class="booth-slit"></div>
+          </div>
+          <div class="booth-viewport">
+            <div class="booth-strip" id="booth-strip">
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_231920.jpg" alt="Memory 1" /></div>
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_230905.jpg" alt="Memory 2" /></div>
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_230834.jpg" alt="Memory 3" /></div>
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_230826.jpg" alt="Memory 4" /></div>
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_230818.jpg" alt="Memory 5" /></div>
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_231920.jpg" alt="Memory 1" /></div>
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_230905.jpg" alt="Memory 2" /></div>
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_230834.jpg" alt="Memory 3" /></div>
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_230826.jpg" alt="Memory 4" /></div>
+              <div class="stamp-frame"><img src="./Screenshot_2026_1218_230818.jpg" alt="Memory 5" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-center">
+        <button type="button" class="btn back-btn" data-open="hub">← Choose Another Gift</button>
       </div>
     </section>
   </main>
